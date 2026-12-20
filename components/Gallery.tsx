@@ -1,7 +1,6 @@
 'use client'
 
 import { useEffect } from 'react'
-import { preconnect } from 'react-dom'
 
 import type { SiteData } from '@/sanity/fetch'
 
@@ -20,10 +19,6 @@ export function Gallery({
   projectSlug?: string
   mobileFlat?: boolean
 }) {
-  // Every photo on the page comes from Sanity's image CDN, so the browser
-  // can open its connection there while it's still loading the gallery.
-  preconnect('https://cdn.sanity.io')
-
   useEffect(() => {
     import('@/lib/gallery').then(({ startSite }) => startSite(data, projectSlug, { mobileFlat }))
   }, [data, projectSlug, mobileFlat])

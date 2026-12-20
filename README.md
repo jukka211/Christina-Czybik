@@ -25,8 +25,10 @@ The last two start out as the texts the site had before they were in the
 Studio (`sanity/texts.ts`), and the site shows those until they're
 published.
 
-Published changes show on the site within about a minute. Photos are served
-by Sanity's image CDN, scaled to the screen they're shown on.
+Published changes show on the site within about a minute. Photos are scaled
+to the screen they're shown on by Sanity's image CDN, and served from the
+site's own address (`/img/`, `app/img/[...path]/route.ts`): visitors'
+browsers never talk to Sanity.
 
 ## Setup
 

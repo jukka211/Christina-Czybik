@@ -20,10 +20,11 @@ export const OPEN_GRAPH: Metadata['openGraph'] = {
   type: 'website',
 }
 
-// A photo as the preview of a shared link: 1200 × 630, cropped from its
-// middle, and a JPEG: not every app that shows previews takes the formats
-// auto=format picks (so not sanityImageUrl, which asks for it).
+// A photo (its /img/ address) as the preview of a shared link: 1200 × 630,
+// cropped from its middle, and a JPEG: not every app that shows previews
+// takes WebP (so not sanityImageUrl, which asks for it). In full, with the
+// site's address: the apps that fetch it don't know which site it's from.
 export function getShareImage(url: string) {
   const query = new URLSearchParams({ w: '1200', h: '630', fit: 'crop', fm: 'jpg', q: '80' })
-  return { url: `${url}?${query}`, width: 1200, height: 630 }
+  return { url: new URL(`${url}?${query}`, SITE_URL).href, width: 1200, height: 630 }
 }
